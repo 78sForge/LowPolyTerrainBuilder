@@ -32,6 +32,8 @@ terrain uses the `MESH_NODES` or the `SERVERS` backend, and the steps that repro
 Everything below is detail you can come back to. The defaults are usable as they are.
 
 ## ✅ **Update information for v1.1.4 (The Particle Collision Update):**
+Version 1.1.4 ships together with v1.1.3 below, which was never released on its own.
+
 Version 1.1.4 lets GPU particles land on the terrain instead of falling through it, which no
 amount of baked collision ever gave them - particles see collision nodes, not physics bodies.
 Key additions:
@@ -43,15 +45,15 @@ Key additions:
 * Both Backends: The field captures what is rendered, so MESH_NODES and SERVERS work alike.
 * Runtime Refit: 'queue_particles_collision_refresh()' covers heights a game writes itself.
 * Height Bounds: 'get_height_range()' reports the terrain's lowest and highest point.
-* Real Water Transparency: Paint, glass and particles under the water are finally visible through it.
+* Real Water Transparency: Paint, glass and particles under the water now show through it.
 * Cheaper Water: Dropping the full-screen copy measured 0.41 ms per frame at 1080p on an M2 Pro.
 * Overlay Sorts Itself: The paint overlay takes a lower render priority, so no chunk squares.
 * Foam Needs Opaque Depth: Alpha Scissor or Alpha Hash gets a foam line, plain Alpha cannot.
-* Export Keeps Its Place: The glTF export carries the terrain's transform, so a centred terrain stays centred.
-* Paint Survives Export: The painted layers are baked into one terrain-wide texture, so an exported terrain arrives painted instead of white.
-* Single File If You Want It: Exporting as `.glb` packs mesh and textures into one file; `.gltf` keeps its two PNGs beside it.
-* Honest About Limits: A ShaderMaterial base still cannot cross into glTF, and the export says so instead of shipping white in silence.
-* Detail Cutout: A paint layer can drop its colour between the motifs, so leaves lie on the real ground.
+* Export Keeps Its Place: The glTF export carries the terrain's transform, so it stays put.
+* Paint Survives Export: Painted layers are baked into one texture, so exports arrive painted.
+* Single File If You Want It: `.glb` packs mesh and textures; `.gltf` keeps two PNGs beside it.
+* Honest About Limits: A ShaderMaterial base cannot go into glTF, and the export now says so.
+* Detail Cutout: A layer can drop its colour between motifs, so leaves lie on the real ground.
 
 ## ✅ **Update information for v1.1.3 (The Smooth Shading Update):**
 Version 1.1.3 adds a switch between faceted and rounded terrain, so a landscape meant to roll no
@@ -851,8 +853,8 @@ So it appears on bumps and hollows, never on flat ground, and it runs diagonally
 the fix is a **gentler height field relative to `Cell Size`** - run **Smooth Entire Terrain**, or
 shrink `Cell Size` so the same landform spans more triangles. Measured at an eight-fold reduction.
 
-Two things that do *not* help: `Jitter Strength` (measured at 12.01° → 13.00°, marginally worse),
-and anything to do with normals - the crease is in the geometry, not in the shading.
+Two things that do *not* help: `Jitter Strength` (measured at 12.01° → 13.00°, marginally
+worse), and anything to do with normals - the crease is in the geometry, not in the shading.
 
 > Rotating the light also makes it disappear, because all the diagonals run the same way and there
 > are sun angles at which the two halves of a cell land at the same brightness. That is a fine fix
@@ -932,7 +934,7 @@ Collisions** to regenerate it instead.
 
 ## ⌨️ Viewport Hotkeys
 
-* **Brush Size:** Hold `,` (Comma) to shrink or `.` (Period) to expand the selection circle seamlessly.
+* **Brush Size:** Hold `,` (Comma) to shrink or `.` (Period) to expand the selection circle.
 * **Brush Falloff:** Hold `Shift` with the same two keys to soften or sharpen the brush edge.
 * **Polarity Inversion:** Hold `Shift` during sculpt passes to instantly flip `Raise` into `Lower`.
 * **Paint:** Pick a layer in the toolbar or the inspector, then paint. `Brush Strength` sets how
